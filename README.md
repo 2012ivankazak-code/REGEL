@@ -1,2 +1,0 @@
-# REGEL
-REGEL
