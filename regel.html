@@ -1,0 +1,1939 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REGEL — детский образовательный центр в Астане</title>
+  <meta name="description" content="Образовательный центр REGEL в Астане: подготовка к школе, группа продлённого дня, индивидуальное репетиторство, шахматы и ментальная арифметика." />
+
+  <!-- Подключение Google Fonts: Montserrat (заголовки) и Manrope (основной текст) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Подключение Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Конфигурация фирменных цветов и шрифтов REGEL -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            regel: {
+              green: '#2B530E',
+              'green-dark': '#1E3C09',
+              'green-light': '#3C6E17',
+              ring: '#547942',
+              yellow: '#E5C712',
+              'yellow-hover': '#D1B40D',
+              'yellow-soft': '#FDF8D8',
+              olive: '#564D21',
+              cream: '#FAFBF6',
+              mint: '#F1F6EC',
+              text: '#1C2913',
+              muted: '#4E5B45',
+            }
+          },
+          fontFamily: {
+            heading: ['Montserrat', 'sans-serif'],
+            sans: ['Manrope', 'sans-serif'],
+          },
+          boxShadow: {
+            'soft': '0 10px 30px -10px rgba(43, 83, 14, 0.10)',
+            'card': '0 12px 32px -12px rgba(28, 41, 19, 0.08)',
+            'glow-yellow': '0 10px 25px -5px rgba(229, 199, 18, 0.45)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Плавные переходы для вкладок, модальных окон и скрытых переводов */
+    .fade-in {
+      animation: fadeIn 0.35s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Скрытие скроллбара для горизонтальной прокрутки вкладок на узких экранах */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+
+<body class="bg-white text-regel-text font-sans antialiased selection:bg-regel-yellow selection:text-regel-text overflow-x-hidden">
+
+  <!-- =====================================================================
+       1. ЗАКРЕПЛЁННАЯ ШАПКА (STICKY HEADER)
+  ====================================================================== -->
+  <header id="header" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-regel-green/10 transition-shadow duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <!-- Логотип + название -->
+        <a href="#top" class="flex items-center gap-3 group focus:outline-none" aria-label="REGEL — на главную">
+          <div class="w-12 h-12 sm:w-14 sm:h-14 flex-shrink-0 transition-transform duration-300 group-hover:scale-105" data-regel-logo="header"></div>
+          <div class="flex flex-col">
+            <span class="font-heading font-extrabold text-xl sm:text-2xl tracking-wider text-regel-olive leading-none">REGEL</span>
+            <span class="text-[11px] sm:text-xs font-medium text-regel-muted mt-0.5">детский учебный центр</span>
+          </div>
+        </a>
+
+        <!-- Десктопная навигация -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-regel-text" aria-label="Основная навигация">
+          <a href="#about" class="hover:text-regel-green transition-colors py-2">О центре</a>
+          <a href="#values" class="hover:text-regel-green transition-colors py-2">Ценности</a>
+          <a href="#programs" class="hover:text-regel-green transition-colors py-2">Направления</a>
+          <a href="#pricing" class="hover:text-regel-green transition-colors py-2">Цены</a>
+          <a href="#reviews" class="hover:text-regel-green transition-colors py-2">Отзывы</a>
+          <a href="#contacts" class="hover:text-regel-green transition-colors py-2">Контакты</a>
+        </nav>
+
+        <!-- Кнопка записи и мобильное бургер-меню -->
+        <div class="flex items-center gap-3">
+          <a href="tel:+77082861240" class="hidden xl:flex items-center gap-2 text-sm font-bold text-regel-green hover:text-regel-olive transition-colors mr-1">
+            <svg class="w-4 h-4 text-regel-green" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+            </svg>
+            +7 708 286 12 40
+          </a>
+
+          <button type="button" onclick="openBookingModal('')" class="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-regel-green text-white font-heading font-semibold text-sm hover:bg-regel-green-dark active:scale-95 transition-all shadow-sm cursor-pointer">
+            Записаться
+          </button>
+
+          <!-- Бургер для мобильных -->
+          <button id="mobileMenuBtn" type="button" class="lg:hidden inline-flex items-center justify-center p-2.5 rounded-xl text-regel-green hover:bg-regel-mint focus:outline-none transition-colors" aria-label="Открыть меню" aria-expanded="false">
+            <svg id="burgerIconOpen" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="burgerIconClose" class="w-6 h-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Выпадающее мобильное меню -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-regel-green/10 shadow-lg">
+      <div class="px-4 pt-3 pb-6 space-y-1">
+        <a href="#about" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-regel-text hover:bg-regel-mint hover:text-regel-green transition-colors">О центре</a>
+        <a href="#values" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-regel-text hover:bg-regel-mint hover:text-regel-green transition-colors">Ценности</a>
+        <a href="#programs" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-regel-text hover:bg-regel-mint hover:text-regel-green transition-colors">Направления</a>
+        <a href="#pricing" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-regel-text hover:bg-regel-mint hover:text-regel-green transition-colors">Цены</a>
+        <a href="#reviews" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-regel-text hover:bg-regel-mint hover:text-regel-green transition-colors">Отзывы</a>
+        <a href="#contacts" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-regel-text hover:bg-regel-mint hover:text-regel-green transition-colors">Контакты</a>
+        <div class="pt-3 mt-3 border-t border-regel-green/10 flex flex-col gap-3 px-2">
+          <a href="tel:+77082861240" class="flex items-center justify-center gap-2 py-2.5 rounded-xl bg-regel-mint text-regel-green font-bold text-sm">
+            +7 708 286 12 40
+          </a>
+          <button type="button" onclick="toggleMobileMenu(false); openBookingModal('');" class="w-full py-3 rounded-xl bg-regel-yellow text-regel-text font-heading font-bold text-sm shadow-sm">
+            Записаться на занятие
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- =====================================================================
+         2. ГЛАВНЫЙ ЭКРАН (HERO)
+    ====================================================================== -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-regel-cream via-white to-regel-mint pt-10 pb-16 sm:pt-14 sm:pb-24 lg:pt-20 lg:pb-28">
+      <!-- Мягкие декоративные акценты фона -->
+      <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-regel-yellow/15 blur-3xl"></div>
+      <div class="pointer-events-none absolute bottom-0 -left-24 w-80 h-80 rounded-full bg-regel-green/10 blur-3xl"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+          <!-- Левая колонка: текст, направления, CTA -->
+          <div class="lg:col-span-7 space-y-7">
+            <!-- Надзаголовок-бейдж -->
+            <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-regel-yellow-soft border border-regel-yellow/60 text-regel-olive font-semibold text-xs sm:text-sm">
+              <span class="w-2.5 h-2.5 rounded-full bg-regel-green animate-pulse"></span>
+              Образовательный центр в Астане
+            </div>
+
+            <!-- H1 -->
+            <h1 class="font-heading font-extrabold text-3xl sm:text-4xl lg:text-[44px] text-regel-text leading-[1.18] tracking-tight">
+              <span class="text-regel-green">REGEL</span> — место, где раскрывается потенциал каждого ребёнка
+            </h1>
+
+            <!-- Подзаголовок -->
+            <p class="text-base sm:text-lg text-regel-muted leading-relaxed max-w-2xl">
+              Помогаем детям учиться с интересом, развивать способности, становиться самостоятельнее и уверенно открывать для себя новые возможности.
+            </p>
+
+            <!-- Интерактивная строка из 5 направлений -->
+            <div class="pt-1">
+              <p class="text-xs font-semibold uppercase tracking-wider text-regel-muted/80 mb-3">Нажмите на направление, чтобы узнать подробнее:</p>
+              <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+                <button type="button" onclick="goToProgram('school-prep')" class="px-3.5 py-2 rounded-xl bg-white border border-regel-green/15 text-xs sm:text-sm font-semibold text-regel-text hover:border-regel-green hover:bg-regel-green hover:text-white transition-all shadow-sm cursor-pointer">
+                  Подготовка к школе
+                </button>
+                <span class="text-regel-green/30 hidden sm:inline">|</span>
+                <button type="button" onclick="goToProgram('after-school')" class="px-3.5 py-2 rounded-xl bg-white border border-regel-green/15 text-xs sm:text-sm font-semibold text-regel-text hover:border-regel-green hover:bg-regel-green hover:text-white transition-all shadow-sm cursor-pointer">
+                  Продлёнка
+                </button>
+                <span class="text-regel-green/30 hidden sm:inline">|</span>
+                <button type="button" onclick="goToProgram('tutoring')" class="px-3.5 py-2 rounded-xl bg-white border border-regel-green/15 text-xs sm:text-sm font-semibold text-regel-text hover:border-regel-green hover:bg-regel-green hover:text-white transition-all shadow-sm cursor-pointer">
+                  Репетиторство
+                </button>
+                <span class="text-regel-green/30 hidden sm:inline">|</span>
+                <button type="button" onclick="goToProgram('chess')" class="px-3.5 py-2 rounded-xl bg-white border border-regel-green/15 text-xs sm:text-sm font-semibold text-regel-text hover:border-regel-green hover:bg-regel-green hover:text-white transition-all shadow-sm cursor-pointer">
+                  Шахматы
+                </button>
+                <span class="text-regel-green/30 hidden sm:inline">|</span>
+                <button type="button" onclick="goToProgram('mental-math')" class="px-3.5 py-2 rounded-xl bg-white border border-regel-green/15 text-xs sm:text-sm font-semibold text-regel-text hover:border-regel-green hover:bg-regel-green hover:text-white transition-all shadow-sm cursor-pointer">
+                  Ментальная арифметика
+                </button>
+              </div>
+            </div>
+
+            <!-- Две главные кнопки -->
+            <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+              <a href="#programs" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-regel-yellow hover:bg-regel-yellow-hover text-regel-text font-heading font-bold text-sm sm:text-base shadow-glow-yellow transition-all active:scale-[0.98]">
+                Выбрать направление
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                </svg>
+              </a>
+              <button type="button" onclick="openBookingModal('')" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-white border-2 border-regel-green text-regel-green hover:bg-regel-green hover:text-white font-heading font-bold text-sm sm:text-base transition-all active:scale-[0.98] cursor-pointer">
+                Записаться на занятие
+              </button>
+            </div>
+          </div>
+
+          <!-- Правая колонка: фирменная визуальная композиция с логотипом и плашками доверия -->
+          <div class="lg:col-span-5">
+            <div class="relative rounded-3xl bg-regel-green p-6 sm:p-8 shadow-soft overflow-hidden">
+              <!-- Декоративные кольца внутри карточки -->
+              <div class="pointer-events-none absolute -top-12 -right-12 w-48 h-48 rounded-full border-[18px] border-regel-yellow/20"></div>
+              <div class="pointer-events-none absolute -bottom-16 -left-16 w-56 h-56 rounded-full bg-regel-green-light/40"></div>
+
+              <!-- Крупный фирменный SVG-логотип -->
+              <div class="relative flex flex-col items-center text-center">
+                <div class="w-44 h-44 sm:w-52 sm:h-52 rounded-full bg-white p-2 shadow-xl ring-4 ring-regel-yellow/50" data-regel-logo="hero"></div>
+
+                <p class="mt-5 font-heading font-bold text-white text-base sm:text-lg">
+                  Растём, учимся, раскрываемся вместе
+                </p>
+                <p class="text-white/80 text-xs sm:text-sm mt-1">
+                  Комплексное развитие личности и уверенные знания
+                </p>
+              </div>
+
+              <!-- 4 плашки доверия -->
+              <div class="relative grid grid-cols-1 sm:grid-cols-2 gap-3 mt-7">
+                <div class="flex items-center gap-3 bg-white/95 rounded-2xl p-3.5 shadow-sm">
+                  <div class="w-9 h-9 rounded-xl bg-regel-yellow-soft flex items-center justify-center flex-shrink-0 text-regel-green">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                  </div>
+                  <span class="text-xs font-bold text-regel-text leading-snug">Пространство комплексного развития</span>
+                </div>
+
+                <div class="flex items-center gap-3 bg-white/95 rounded-2xl p-3.5 shadow-sm">
+                  <div class="w-9 h-9 rounded-xl bg-regel-mint flex items-center justify-center flex-shrink-0 text-regel-green">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                    </svg>
+                  </div>
+                  <span class="text-xs font-bold text-regel-text leading-snug">5 направлений обучения</span>
+                </div>
+
+                <div class="flex items-center gap-3 bg-white/95 rounded-2xl p-3.5 shadow-sm">
+                  <div class="w-9 h-9 rounded-xl bg-regel-mint flex items-center justify-center flex-shrink-0 text-regel-green">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                  </div>
+                  <span class="text-xs font-bold text-regel-text leading-snug">Небольшие группы</span>
+                </div>
+
+                <div class="flex items-center gap-3 bg-white/95 rounded-2xl p-3.5 shadow-sm">
+                  <div class="w-9 h-9 rounded-xl bg-regel-yellow-soft flex items-center justify-center flex-shrink-0 text-regel-olive">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                  </div>
+                  <span class="text-xs font-bold text-regel-text leading-snug">Астана, БЦ Lassalle Corporation</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. О НАШЕМ ЦЕНТРЕ
+    ====================================================================== -->
+    <section id="about" class="py-16 sm:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+
+          <!-- Текстовый блок -->
+          <div class="lg:col-span-7 space-y-5">
+            <span class="inline-block text-xs font-bold uppercase tracking-widest text-regel-green bg-regel-mint px-3.5 py-1.5 rounded-full">
+              Знакомство с REGEL
+            </span>
+            <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-regel-text">
+              О нашем центре
+            </h2>
+            <p class="font-heading font-bold text-lg sm:text-xl text-regel-green leading-snug">
+              REGEL — это пространство развития, обучения и заботы о детях.
+            </p>
+
+            <div class="space-y-4 text-regel-muted text-base leading-relaxed">
+              <p>
+                Мы создали центр, в котором ребёнок может не только получать знания, но и постепенно открывать свои способности, учиться мыслить самостоятельно, проявлять любознательность и верить в собственные силы.
+              </p>
+              <p>
+                Мы понимаем, что каждый ребёнок индивидуален. У всех разный темп обучения, характер, интересы и особенности восприятия информации. Поэтому для нас важно видеть не только результаты, но и сам путь, который проходит ребёнок.
+              </p>
+              <p>
+                Мы не стремимся сравнивать детей между собой или подгонять их под единый стандарт. Мы стараемся замечать сильные стороны каждого, поддерживать там, где возникают трудности, и создавать условия, в которых хочется учиться и развиваться.
+              </p>
+              <p>
+                В REGEL мы объединяем качественное образование, современные и проверенные методики, творческие занятия и внимательное отношение к каждому ребёнку.
+              </p>
+            </div>
+
+            <!-- Акцентная цитата-цель -->
+            <div class="mt-6 p-6 rounded-2xl bg-regel-cream border-l-4 border-regel-yellow shadow-sm">
+              <p class="font-semibold text-regel-text text-base sm:text-lg leading-relaxed">
+                Наша цель — помочь детям не просто подготовиться к школе или улучшить оценки, а вырасти самостоятельными, любознательными и уверенными в себе личностями.
+              </p>
+            </div>
+          </div>
+
+          <!-- Правая колонка: фирменная карточка-заглушка под реальное фото центра -->
+          <div class="lg:col-span-5 space-y-5 lg:pt-8">
+            <div class="rounded-3xl bg-regel-mint border-2 border-dashed border-regel-green/25 p-8 sm:p-10 text-center flex flex-col items-center justify-center min-h-[340px] relative overflow-hidden">
+              <div class="w-16 h-16 rounded-2xl bg-white shadow-sm flex items-center justify-center text-regel-green mb-4">
+                <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <span class="font-heading font-bold text-regel-text text-base">Здесь будет реальное фото центра REGEL</span>
+              <p class="text-sm text-regel-muted mt-2 max-w-xs">
+                Уютные светлые классы, учебные материалы и живая атмосфера наших занятий в Астане
+              </p>
+              <span class="mt-4 inline-flex items-center px-3 py-1 rounded-full bg-white text-xs font-semibold text-regel-olive border border-regel-olive/15">
+                Без стоковых изображений
+              </span>
+            </div>
+
+            <!-- Короткая карточка с ключевым акцентом -->
+            <div class="grid grid-cols-2 gap-4">
+              <div class="rounded-2xl bg-regel-cream p-5 border border-regel-green/10">
+                <div class="font-heading font-extrabold text-2xl sm:text-3xl text-regel-green">5</div>
+                <div class="text-xs sm:text-sm font-medium text-regel-muted mt-1">направлений развития в одном пространстве</div>
+              </div>
+              <div class="rounded-2xl bg-regel-yellow-soft/70 p-5 border border-regel-yellow/40">
+                <div class="font-heading font-extrabold text-2xl sm:text-3xl text-regel-olive">5.0 ★</div>
+                <div class="text-xs sm:text-sm font-medium text-regel-muted mt-1">подтверждённые отзывы благодарных родителей</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. НАШИ ЦЕННОСТИ (6 КАРТОЧЕК)
+    ====================================================================== -->
+    <section id="values" class="py-16 sm:py-24 bg-regel-cream">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-regel-olive bg-regel-yellow-soft px-3.5 py-1.5 rounded-full mb-3">
+            На чём строится обучение
+          </span>
+          <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-regel-text">
+            Наши ценности
+          </h2>
+          <p class="mt-3 text-regel-muted text-base sm:text-lg">
+            Принципы, которыми руководствуются наши педагоги на каждом занятии.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Ценность 1 -->
+          <article class="bg-white rounded-3xl p-7 border border-regel-green/10 shadow-card hover:-translate-y-1 transition-transform duration-300">
+            <div class="w-12 h-12 rounded-2xl bg-regel-mint text-regel-green flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+              </svg>
+            </div>
+            <h3 class="font-heading font-bold text-lg text-regel-text mb-3">Каждый ребёнок — уникальная личность.</h3>
+            <p class="text-sm sm:text-[15px] text-regel-muted leading-relaxed">
+              Мы верим, что в каждом ребёнке есть свои способности, таланты и огромный потенциал. Важно вовремя заметить их, поддержать и помочь раскрыться. Мы принимаем индивидуальность каждого и уважаем его собственный темп развития.
+            </p>
+          </article>
+
+          <!-- Ценность 2 -->
+          <article class="bg-white rounded-3xl p-7 border border-regel-green/10 shadow-card hover:-translate-y-1 transition-transform duration-300">
+            <div class="w-12 h-12 rounded-2xl bg-regel-yellow-soft text-regel-olive flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+              </svg>
+            </div>
+            <h3 class="font-heading font-bold text-lg text-regel-text mb-3">Знания с любовью и интересом.</h3>
+            <p class="text-sm sm:text-[15px] text-regel-muted leading-relaxed">
+              Мы хотим, чтобы обучение ассоциировалось у детей не со страхом ошибки или обязанностью, а с интересом, открытиями и радостью от новых достижений.
+            </p>
+          </article>
+
+          <!-- Ценность 3 -->
+          <article class="bg-white rounded-3xl p-7 border border-regel-green/10 shadow-card hover:-translate-y-1 transition-transform duration-300">
+            <div class="w-12 h-12 rounded-2xl bg-regel-mint text-regel-green flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+              </svg>
+            </div>
+            <h3 class="font-heading font-bold text-lg text-regel-text mb-3">Маленькие шаги — большие результаты.</h3>
+            <p class="text-sm sm:text-[15px] text-regel-muted leading-relaxed">
+              Мы ценим каждое достижение ребёнка. Для нас важно не только то, что он уже умеет, но и то, насколько он вырос по сравнению со своими предыдущими результатами.
+            </p>
+          </article>
+
+          <!-- Ценность 4 -->
+          <article class="bg-white rounded-3xl p-7 border border-regel-green/10 shadow-card hover:-translate-y-1 transition-transform duration-300">
+            <div class="w-12 h-12 rounded-2xl bg-regel-yellow-soft text-regel-olive flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+              </svg>
+            </div>
+            <h3 class="font-heading font-bold text-lg text-regel-text mb-3">Развитие не ограничивается учебниками.</h3>
+            <p class="text-sm sm:text-[15px] text-regel-muted leading-relaxed">
+              Мы уделяем внимание не только чтению, письму и математике, но и логике, памяти, воображению, творчеству, коммуникации и самостоятельности.
+            </p>
+          </article>
+
+          <!-- Ценность 5 -->
+          <article class="bg-white rounded-3xl p-7 border border-regel-green/10 shadow-card hover:-translate-y-1 transition-transform duration-300">
+            <div class="w-12 h-12 rounded-2xl bg-regel-mint text-regel-green flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <h3 class="font-heading font-bold text-lg text-regel-text mb-3">Поддержка вместо давления.</h3>
+            <p class="text-sm sm:text-[15px] text-regel-muted leading-relaxed">
+              Мы создаём атмосферу, в которой ребёнок не боится задавать вопросы, ошибаться и пробовать снова. Ведь именно так формируется уверенность в собственных силах.
+            </p>
+          </article>
+
+          <!-- Ценность 6 -->
+          <article class="bg-white rounded-3xl p-7 border border-regel-green/10 shadow-card hover:-translate-y-1 transition-transform duration-300">
+            <div class="w-12 h-12 rounded-2xl bg-regel-yellow-soft text-regel-olive flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+              </svg>
+            </div>
+            <h3 class="font-heading font-bold text-lg text-regel-text mb-3">Партнёрство с родителями.</h3>
+            <p class="text-sm sm:text-[15px] text-regel-muted leading-relaxed">
+              Мы понимаем, насколько важно для родителей видеть прогресс своего ребёнка. Поэтому стремимся выстраивать открытые и доверительные отношения с каждой семьёй.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. НАШИ ОБРАЗОВАТЕЛЬНЫЕ НАПРАВЛЕНИЯ (ИНТЕРАКТИВНЫЕ ВКЛАДКИ)
+    ====================================================================== -->
+    <section id="programs" class="py-16 sm:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-regel-green bg-regel-mint px-3.5 py-1.5 rounded-full mb-3">
+            Программы обучения
+          </span>
+          <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-regel-text">
+            Наши образовательные направления
+          </h2>
+          <p class="mt-4 text-regel-muted text-base sm:text-lg leading-relaxed">
+            В REGEL представлены пять направлений, которые помогают детям получать знания, развивать интеллектуальные способности и формировать важные жизненные навыки.
+          </p>
+        </div>
+
+        <!-- Панель переключения 5 направлений (генерируется из SITE_DATA.programs) -->
+        <div id="programTabs" class="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-8" role="tablist" aria-label="Образовательные направления REGEL"></div>
+
+        <!-- Детальная карточка активного направления -->
+        <div id="programDetailContainer" class="rounded-3xl bg-regel-cream border border-regel-green/15 p-6 sm:p-10 shadow-soft"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. ПОЧЕМУ РОДИТЕЛИ ВЫБИРАЮТ REGEL?
+    ====================================================================== -->
+    <section id="why-us" class="py-16 sm:py-24 bg-regel-mint">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center mb-12">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-regel-olive bg-white px-3.5 py-1.5 rounded-full mb-3 shadow-sm">
+            Наши преимущества
+          </span>
+          <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-regel-text">
+            Почему родители выбирают REGEL?
+          </h2>
+          <p class="mt-4 text-regel-muted text-base sm:text-lg">
+            Мы стремимся объединять в одном пространстве всё, что помогает ребёнку гармонично развиваться.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Преимущество 1 -->
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-regel-green/10 flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-regel-yellow-soft text-regel-green font-heading font-extrabold flex items-center justify-center flex-shrink-0">01</div>
+            <div>
+              <h3 class="font-heading font-bold text-base text-regel-text">Индивидуальное внимание к каждому ребёнку</h3>
+            </div>
+          </div>
+
+          <!-- Преимущество 2 -->
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-regel-green/10 flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-regel-yellow-soft text-regel-green font-heading font-extrabold flex items-center justify-center flex-shrink-0">02</div>
+            <div>
+              <h3 class="font-heading font-bold text-base text-regel-text">Небольшие учебные группы</h3>
+            </div>
+          </div>
+
+          <!-- Преимущество 3 -->
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-regel-green/10 flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-regel-yellow-soft text-regel-green font-heading font-extrabold flex items-center justify-center flex-shrink-0">03</div>
+            <div>
+              <h3 class="font-heading font-bold text-base text-regel-text">Разнообразные образовательные методики</h3>
+            </div>
+          </div>
+
+          <!-- Преимущество 4 -->
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-regel-green/10 flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-regel-yellow-soft text-regel-green font-heading font-extrabold flex items-center justify-center flex-shrink-0">04</div>
+            <div>
+              <h3 class="font-heading font-bold text-base text-regel-text">Комплексный подход к обучению и развитию</h3>
+            </div>
+          </div>
+
+          <!-- Преимущество 5 -->
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-regel-green/10 flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-regel-yellow-soft text-regel-green font-heading font-extrabold flex items-center justify-center flex-shrink-0">05</div>
+            <div>
+              <h3 class="font-heading font-bold text-base text-regel-text">Творческие занятия и интеллектуальные активности</h3>
+            </div>
+          </div>
+
+          <!-- Преимущество 6 -->
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-regel-green/10 flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-regel-yellow-soft text-regel-green font-heading font-extrabold flex items-center justify-center flex-shrink-0">06</div>
+            <div>
+              <h3 class="font-heading font-bold text-base text-regel-text">Поддерживающая и доброжелательная атмосфера</h3>
+            </div>
+          </div>
+
+          <!-- Преимущество 7 (широкая карточка) -->
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-regel-green/10 flex items-start gap-4 sm:col-span-2 lg:col-span-3 lg:max-w-xl lg:mx-auto lg:w-full">
+            <div class="w-10 h-10 rounded-xl bg-regel-yellow text-regel-text font-heading font-extrabold flex items-center justify-center flex-shrink-0">07</div>
+            <div>
+              <h3 class="font-heading font-bold text-base text-regel-text">Внимание к результатам и индивидуальному прогрессу</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- Заключительная фраза -->
+        <div class="mt-10 max-w-3xl mx-auto text-center bg-white/80 backdrop-blur rounded-2xl p-6 border border-regel-green/15">
+          <p class="text-regel-text font-semibold text-base sm:text-lg leading-relaxed">
+            Для нас важно, чтобы ребёнок чувствовал себя в REGEL комфортно, с удовольствием приходил на занятия и каждый раз открывал для себя что-то новое.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         7. НАША ФИЛОСОФИЯ (ВЫРАЗИТЕЛЬНЫЙ ТЁМНО-ЗЕЛЁНЫЙ БЛОК)
+    ====================================================================== -->
+    <section id="philosophy" class="relative py-20 sm:py-28 bg-regel-green text-white overflow-hidden">
+      <!-- Мягкий растительный декор -->
+      <svg class="pointer-events-none absolute -right-16 -top-16 w-80 h-80 text-white/5" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true">
+        <path d="M100 10C140 40 175 90 150 145C130 185 70 190 45 145C20 95 60 40 100 10Z" />
+      </svg>
+      <svg class="pointer-events-none absolute -left-20 -bottom-20 w-96 h-96 text-regel-yellow/10" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true">
+        <circle cx="100" cy="100" r="85" />
+      </svg>
+
+      <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-regel-yellow/40 text-regel-yellow text-xs font-bold uppercase tracking-widest mb-6">
+          Наша философия
+        </span>
+
+        <h2 class="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl leading-tight text-white">
+          Мы не сравниваем детей.<br class="hidden sm:inline" />
+          <span class="text-regel-yellow">Мы помогаем каждому раскрыть себя.</span>
+        </h2>
+
+        <div class="mt-8 space-y-5 text-white/90 text-base sm:text-lg lg:text-xl leading-relaxed font-normal">
+          <p class="font-semibold text-white">
+            За каждым ребёнком стоит целый мир.<br />
+            Мир его мечтаний, талантов, вопросов, открытий и возможностей.
+          </p>
+          <p>
+            Мы хотим быть теми, кто поможет этому миру раскрыться. Кто заметит способности, поддержит в трудную минуту, порадуется первым успехам и поможет поверить в себя.
+          </p>
+          <p>
+            Ведь самое ценное в образовании — не просто количество полученных знаний, а то, каким человеком становится ребёнок на этом пути.
+          </p>
+        </div>
+
+        <div class="mt-10 pt-8 border-t border-white/15 inline-flex flex-col items-center">
+          <p class="font-heading font-extrabold text-xl sm:text-2xl text-regel-yellow tracking-wide">
+            REGEL — растём, учимся, раскрываемся вместе.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         8. НАШИ ПЕДАГОГИ И ГАЛЕРЕЯ ЦЕНТРА
+    ====================================================================== -->
+    <section id="teachers" class="py-16 sm:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Заголовок блока педагогов -->
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-regel-green bg-regel-mint px-3.5 py-1.5 rounded-full mb-3">
+            Команда, которой доверяют
+          </span>
+          <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-regel-text">
+            Наши педагоги
+          </h2>
+          <p class="mt-3 text-regel-muted text-base sm:text-lg">
+            Чуткие, спокойные и увлечённые специалисты, которых с теплотой благодарят родители наших учеников.
+          </p>
+        </div>
+
+        <!-- Карточки педагогов (рендерятся из SITE_DATA.teachers) -->
+        <div id="teachersGrid" class="grid grid-cols-1 md:grid-cols-3 gap-7"></div>
+
+        <!-- Галерея центра (аккуратные фирменные плейсхолдеры под реальные фото) -->
+        <div class="mt-20">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <span class="inline-block text-xs font-bold uppercase tracking-widest text-regel-olive bg-regel-yellow-soft px-3.5 py-1.5 rounded-full mb-2.5">
+                Жизнь центра
+              </span>
+              <h3 class="font-heading font-extrabold text-2xl sm:text-3xl text-regel-text">
+                Галерея наших занятий
+              </h3>
+            </div>
+            <p class="text-sm text-regel-muted max-w-md">
+              Мы принципиально не размещаем чужие стоковые фото — здесь появятся настоящие фотографии центра REGEL, занятий и творческих работ детей.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="rounded-2xl bg-regel-cream border-2 border-dashed border-regel-green/20 p-6 flex flex-col items-center justify-center text-center min-h-[200px]">
+              <div class="w-11 h-11 rounded-xl bg-regel-mint text-regel-green flex items-center justify-center mb-3">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                </svg>
+              </div>
+              <span class="font-heading font-bold text-sm text-regel-text">Учебные кабинеты</span>
+              <span class="text-xs text-regel-muted mt-1">Место для реального фото центра</span>
+            </div>
+
+            <div class="rounded-2xl bg-regel-cream border-2 border-dashed border-regel-green/20 p-6 flex flex-col items-center justify-center text-center min-h-[200px]">
+              <div class="w-11 h-11 rounded-xl bg-regel-yellow-soft text-regel-olive flex items-center justify-center mb-3">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+                </svg>
+              </div>
+              <span class="font-heading font-bold text-sm text-regel-text">Творческие занятия</span>
+              <span class="text-xs text-regel-muted mt-1">Фото рисунков и поделок учеников</span>
+            </div>
+
+            <div class="rounded-2xl bg-regel-cream border-2 border-dashed border-regel-green/20 p-6 flex flex-col items-center justify-center text-center min-h-[200px]">
+              <div class="w-11 h-11 rounded-xl bg-regel-mint text-regel-green flex items-center justify-center mb-3">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+              </div>
+              <span class="font-heading font-bold text-sm text-regel-text">Уроки и подготовка</span>
+              <span class="text-xs text-regel-muted mt-1">Фото занятий (с согласия родителей)</span>
+            </div>
+
+            <div class="rounded-2xl bg-regel-cream border-2 border-dashed border-regel-green/20 p-6 flex flex-col items-center justify-center text-center min-h-[200px]">
+              <div class="w-11 h-11 rounded-xl bg-regel-yellow-soft text-regel-olive flex items-center justify-center mb-3">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <span class="font-heading font-bold text-sm text-regel-text">Шахматы и абакус</span>
+              <span class="text-xs text-regel-muted mt-1">Интеллектуальные активности центра</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         9. ОТЗЫВЫ РОДИТЕЛЕЙ (4 РЕАЛЬНЫХ ОТЗЫВА 5★)
+    ====================================================================== -->
+    <section id="reviews" class="py-16 sm:py-24 bg-regel-cream">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <span class="inline-block text-xs font-bold uppercase tracking-widest text-regel-green bg-regel-mint px-3.5 py-1.5 rounded-full mb-3">
+              Реальные впечатления семей
+            </span>
+            <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-regel-text">
+              Отзывы родителей
+            </h2>
+          </div>
+
+          <div class="inline-flex items-center gap-3 bg-white px-5 py-3 rounded-2xl border border-regel-green/10 shadow-sm self-start md:self-auto">
+            <div class="flex items-center text-regel-yellow text-lg leading-none" aria-label="Рейтинг 5 из 5">★★★★★</div>
+            <div class="text-sm">
+              <span class="font-heading font-extrabold text-regel-text">5.0</span>
+              <span class="text-regel-muted"> • Подтверждённые отзывы</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Сетка отзывов -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+          <!-- Отзыв 1: Ирина И -->
+          <article class="bg-white rounded-3xl p-7 border border-regel-green/10 shadow-card flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-4 mb-4">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-12 h-12 rounded-full bg-regel-mint text-regel-green font-heading font-bold text-lg flex items-center justify-center flex-shrink-0">
+                    И
+                  </div>
+                  <div>
+                    <h3 class="font-heading font-bold text-base text-regel-text">Ирина И</h3>
+                    <p class="text-xs text-regel-muted">21 августа 2026</p>
+                  </div>
+                </div>
+                <div class="text-regel-yellow text-base tracking-tight flex-shrink-0" aria-label="5 звёзд">★★★★★</div>
+              </div>
+
+              <p class="text-sm sm:text-[15px] text-regel-text leading-relaxed">
+                «Хочу выразить искреннюю благодарность Карине Константиновне и Альбине Миллулаевне. Подтянули школьную программу, закрыли пробелы. Помимо репетиторства есть творческие занятия. Легко нашли подход к ребенку. И цены очень демократичны.»
+              </p>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-regel-green/10 flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-regel-mint text-regel-green text-xs font-semibold">
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                Отзыв подтверждён
+              </span>
+              <span class="inline-flex items-center px-3 py-1 rounded-full bg-regel-yellow-soft text-regel-olive text-xs font-semibold">
+                Частый гость
+              </span>
+            </div>
+          </article>
+
+          <!-- Отзыв 2: Асия Мамбеталиева -->
+          <article class="bg-white rounded-3xl p-7 border border-regel-green/10 shadow-card flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-4 mb-4">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-12 h-12 rounded-full bg-regel-yellow-soft text-regel-olive font-heading font-bold text-lg flex items-center justify-center flex-shrink-0">
+                    А
+                  </div>
+                  <div>
+                    <h3 class="font-heading font-bold text-base text-regel-text">Асия Мамбеталиева</h3>
+                    <p class="text-xs text-regel-muted">15 июня 2026</p>
+                  </div>
+                </div>
+                <div class="text-regel-yellow text-base tracking-tight flex-shrink-0" aria-label="5 звёзд">★★★★★</div>
+              </div>
+
+              <p class="text-sm sm:text-[15px] text-regel-text leading-relaxed">
+                «Хочу выразить искреннюю благодарность центру Regel Study Astana и замечательному преподавателю Альбине Маннулаевне. Альбина Маннулаевна — педагог с большой буквы. Ее метод преподавания помогает детям не просто усваивать материал, а действительно понимать его и получать удовольствие от обучения. Она умеет найти подход к каждому ребенку, поддержать, заинтересовать и мотивировать на достижение новых результатов. Особенно хочется отметить ее доброжелательное, внимательное и уважительное отношение к детям. Благодаря такой атмосфере ребенок с радостью посещает занятия, становится увереннее в своих знаниях и с интересом ждет каждого урока. Спасибо за ваш профессионализм, терпение, заботу и любовь к своему делу. Желаем центру дальнейшего развития, а Альбине Маннулаевне — крепкого здоровья, вдохновения и благодарных учеников!»
+              </p>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-regel-green/10 flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-regel-mint text-regel-green text-xs font-semibold">
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                Оценка 5 из 5
+              </span>
+            </div>
+          </article>
+
+          <!-- Отзыв 3: Гулдерай Нурмухаметкызы (казахский + интерактивный перевод) -->
+          <article class="bg-white rounded-3xl p-7 border border-regel-green/10 shadow-card flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-4 mb-4">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-12 h-12 rounded-full bg-regel-mint text-regel-green font-heading font-bold text-lg flex items-center justify-center flex-shrink-0">
+                    Г
+                  </div>
+                  <div>
+                    <h3 class="font-heading font-bold text-base text-regel-text">Гулдерай Нурмухаметкызы</h3>
+                    <p class="text-xs text-regel-muted">23 июня 2026</p>
+                  </div>
+                </div>
+                <div class="text-regel-yellow text-base tracking-tight flex-shrink-0" aria-label="5 звёзд">★★★★★</div>
+              </div>
+
+              <p class="text-sm sm:text-[15px] text-regel-text leading-relaxed">
+                «Regel Study оқыту орталығына шексіз алғысымды білдіремін! ❤️ Небәрі бір айдың ішінде ұлым әріптерді танып, сандарды жазып, есеп шығарып, әліппені оқи бастады. Бұл – орталықтың сапалы білім беруінің және ұстаздардың кәсіби еңбегінің нәтижесі. Әсіресе, оқытушымыз Айтгүл Қуандыққызына ерекше алғыс айтқым келеді. Балаларға деген мейірімі мен шыдамдылығы, өз ісіне деген жауапкершілігі үшін мың алғыс! Еңбегіңіздің жемісін көріп, шәкірттеріңіздің жетістігіне қуана беріңіз! Ата-аналарға айтарым, балаларыңызды осы оқыту орталығына сеніммен тапсыра аласыздар. Балаңыздың білім алып, дамуына үлкен мүмкіндік беретін тамаша орталық! Сіздерге шығармашылық табыс пен толағай жетістіктер тілеймін! 🌷»
+              </p>
+
+              <!-- Кнопка перевода -->
+              <div class="mt-4">
+                <button id="toggleTranslationBtn" type="button" onclick="toggleKazakhTranslation()" class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-regel-green hover:text-regel-olive bg-regel-mint/80 hover:bg-regel-mint px-3.5 py-2 rounded-xl transition-colors cursor-pointer">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+                  </svg>
+                  <span id="toggleTranslationText">Показать перевод на русский</span>
+                </button>
+
+                <div id="kazakhTranslationBox" class="hidden mt-3 p-4 rounded-2xl bg-regel-cream border border-regel-green/15 text-sm text-regel-muted leading-relaxed fade-in">
+                  <span class="block text-xs font-bold uppercase tracking-wider text-regel-green mb-1">Перевод на русский:</span>
+                  «Выражаю безграничную благодарность учебному центру Regel Study! Всего за один месяц мой сын узнал буквы, начал писать цифры, решать задачи и читать букварь. Это результат качественного образования центра и профессионального труда педагогов. Особенно хочу выразить благодарность нашему преподавателю Айтгүл Қуандыққызы за доброту, терпение к детям и ответственность к своему делу! Желаю видеть плоды вашего труда и радоваться успехам учеников. Родителям хочу сказать: вы можете с уверенностью доверить своих детей этому центру — это прекрасное место, которое даёт большие возможности для обучения и развития! Желаю творческих успехов и больших достижений!»
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-regel-green/10 flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-regel-mint text-regel-green text-xs font-semibold">
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                Отзыв подтверждён
+              </span>
+              <span class="inline-flex items-center px-3 py-1 rounded-full bg-regel-cream text-regel-muted text-xs font-semibold border border-regel-green/10">
+                Қазақ тілінде + перевод
+              </span>
+            </div>
+          </article>
+
+          <!-- Отзыв 4: Milana Pichkareva -->
+          <article class="bg-white rounded-3xl p-7 border border-regel-green/10 shadow-card flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-4 mb-4">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-12 h-12 rounded-full bg-regel-yellow-soft text-regel-olive font-heading font-bold text-lg flex items-center justify-center flex-shrink-0">
+                    M
+                  </div>
+                  <div>
+                    <h3 class="font-heading font-bold text-base text-regel-text">Milana Pichkareva</h3>
+                    <p class="text-xs text-regel-muted">2 мая 2026</p>
+                  </div>
+                </div>
+                <div class="text-regel-yellow text-base tracking-tight flex-shrink-0" aria-label="5 звёзд">★★★★★</div>
+              </div>
+
+              <p class="text-sm sm:text-[15px] text-regel-text leading-relaxed">
+                «Хочу отдельно отметить педагогов в этом центре ❤️❤️❤️ очень чуткие, спокойные и при этом умеют заинтересовать. Атмосфера в центре тёплая и поддерживающая.»
+              </p>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-regel-green/10 flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-regel-mint text-regel-green text-xs font-semibold">
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                Отзыв подтверждён
+              </span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         10. АКТУАЛЬНАЯ СТОИМОСТЬ ПРОГРАММ
+    ====================================================================== -->
+    <section id="pricing" class="py-16 sm:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-regel-olive bg-regel-yellow-soft px-3.5 py-1.5 rounded-full mb-3">
+            Прозрачные условия
+          </span>
+          <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-regel-text">
+            Актуальная стоимость программ
+          </h2>
+          <p class="mt-3 text-regel-muted text-base sm:text-lg">
+            Подберём удобный график и формат обучения под возраст и задачи вашего ребёнка.
+          </p>
+        </div>
+
+        <!-- Карточки/строки стоимости (рендерятся из SITE_DATA.programs) -->
+        <div id="pricingGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         11. КОНТАКТЫ И ФОРМА ЗАПИСИ
+    ====================================================================== -->
+    <section id="contacts" class="py-16 sm:py-24 bg-regel-mint">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-regel-green bg-white px-3.5 py-1.5 rounded-full mb-3 shadow-sm">
+            Контакты и запись
+          </span>
+          <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-regel-text">
+            Будем рады познакомиться с вами и вашим ребёнком!
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+
+          <!-- Левая колонка: контактные данные и карты -->
+          <div class="lg:col-span-6 bg-white rounded-3xl p-7 sm:p-9 shadow-soft border border-regel-green/10 flex flex-col justify-between">
+            <div class="space-y-6">
+              <h3 class="font-heading font-bold text-xl sm:text-2xl text-regel-text">
+                Мы находимся в Астане
+              </h3>
+
+              <!-- Адрес -->
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-2xl bg-regel-mint text-regel-green flex items-center justify-center flex-shrink-0">
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="text-xs font-bold uppercase tracking-wider text-regel-muted">Адрес центра</div>
+                  <p class="text-base font-semibold text-regel-text mt-1 leading-snug">
+                    г. Астана, ул. Кажымукана, 12А, бизнес-центр Lassalle Corporation, 9 этаж, кабинет 901
+                  </p>
+                  <div class="flex flex-wrap gap-2.5 mt-3">
+                    <a href="https://2gis.kz/astana/search/%D1%83%D0%BB.%20%D0%9A%D0%B0%D0%B6%D1%8B%D0%BC%D1%83%D0%BA%D0%B0%D0%BD%D0%B0%2C%2012%D0%90" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-regel-cream border border-regel-green/15 text-xs font-bold text-regel-green hover:bg-regel-green hover:text-white transition-colors">
+                      Открыть в 2GIS
+                      <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+                    </a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=%D0%90%D1%81%D1%82%D0%B0%D0%BD%D0%B0+%D1%83%D0%BB.+%D0%9A%D0%B0%D0%B6%D1%8B%D0%BC%D1%83%D0%BA%D0%B0%D0%BD%D0%B0+12%D0%90+Lassalle+Corporation" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-regel-cream border border-regel-green/15 text-xs font-bold text-regel-green hover:bg-regel-green hover:text-white transition-colors">
+                      Открыть в Google Maps
+                      <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Телефон -->
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-2xl bg-regel-yellow-soft text-regel-olive flex items-center justify-center flex-shrink-0">
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="text-xs font-bold uppercase tracking-wider text-regel-muted">Телефон и WhatsApp</div>
+                  <a href="tel:+77082861240" class="inline-block font-heading font-bold text-lg sm:text-xl text-regel-green hover:text-regel-olive transition-colors mt-0.5">
+                    +7 708 286 12 40
+                  </a>
+                </div>
+              </div>
+
+              <!-- Instagram -->
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-2xl bg-regel-mint text-regel-green flex items-center justify-center flex-shrink-0">
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" />
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="text-xs font-bold uppercase tracking-wider text-regel-muted">Instagram</div>
+                  <a href="https://www.instagram.com/regel_study_astana/" target="_blank" rel="noopener noreferrer" class="inline-block font-heading font-bold text-base sm:text-lg text-regel-text hover:text-regel-green transition-colors mt-0.5">
+                    @regel_study_astana
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Кнопки мессенджеров -->
+            <div class="mt-8 pt-6 border-t border-regel-green/10 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <a href="https://wa.me/77082861240" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-2xl bg-[#25D366] hover:bg-[#1FB858] text-white font-heading font-bold text-sm shadow-sm transition-all">
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.656-3.094-1.344-5.109-4.469-5.266-4.672-.156-.203-1.266-1.672-1.266-3.188s.797-2.266 1.078-2.578c.281-.312.625-.391.828-.391s.406 0 .594.016c.188.016.438-.078.688.531.25.609.859 2.109.938 2.266.078.156.125.344.031.547-.094.203-.156.344-.312.516-.156.172-.328.391-.469.516-.156.156-.312.328-.141.641.172.312.781 1.281 1.672 2.078 1.156 1.031 2.125 1.344 2.438 1.5.312.156.484.125.672-.078.188-.203.781-.906.984-1.219.203-.312.406-.266.688-.156.281.109 1.781.844 2.094 1 .312.156.516.234.594.359.078.125.078.734-.172 1.438z"/></svg>
+                Связаться с нами в WhatsApp
+              </a>
+
+              <a href="https://www.instagram.com/regel_study_astana/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-2xl bg-regel-green hover:bg-regel-green-dark text-white font-heading font-bold text-sm shadow-sm transition-all">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                </svg>
+                Наш Instagram
+              </a>
+            </div>
+          </div>
+
+          <!-- Правая колонка: интерактивная форма записи -->
+          <div class="lg:col-span-6 bg-white rounded-3xl p-7 sm:p-9 shadow-soft border border-regel-green/10">
+            <h3 class="font-heading font-bold text-xl sm:text-2xl text-regel-text">
+              Запишите ребёнка на занятия
+            </h3>
+            <p class="text-sm sm:text-base text-regel-muted mt-2 mb-6">
+              Оставьте заявку, и наш администратор поможет подобрать подходящее направление и ответит на ваши вопросы.
+            </p>
+
+            <form id="contactBookingForm" class="space-y-4" novalidate>
+              <div>
+                <label for="mainParentName" class="block text-xs font-bold uppercase tracking-wider text-regel-muted mb-1.5">Имя родителя *</label>
+                <input id="mainParentName" name="parentName" type="text" required placeholder="Например, Айгуль" class="w-full px-4 py-3.5 rounded-2xl bg-regel-cream border border-regel-green/20 text-regel-text placeholder:text-regel-muted/60 focus:outline-none focus:border-regel-green focus:ring-2 focus:ring-regel-green/15 transition-all" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="mainChildAge" class="block text-xs font-bold uppercase tracking-wider text-regel-muted mb-1.5">Возраст ребёнка *</label>
+                  <input id="mainChildAge" name="childAge" type="text" required placeholder="Например, 6 лет" class="w-full px-4 py-3.5 rounded-2xl bg-regel-cream border border-regel-green/20 text-regel-text placeholder:text-regel-muted/60 focus:outline-none focus:border-regel-green focus:ring-2 focus:ring-regel-green/15 transition-all" />
+                </div>
+
+                <div>
+                  <label for="mainPhone" class="block text-xs font-bold uppercase tracking-wider text-regel-muted mb-1.5">Телефон *</label>
+                  <input id="mainPhone" name="phone" type="tel" required placeholder="+7 (7__) ___-__-__" class="w-full px-4 py-3.5 rounded-2xl bg-regel-cream border border-regel-green/20 text-regel-text placeholder:text-regel-muted/60 focus:outline-none focus:border-regel-green focus:ring-2 focus:ring-regel-green/15 transition-all" />
+                </div>
+              </div>
+
+              <div>
+                <label for="mainProgram" class="block text-xs font-bold uppercase tracking-wider text-regel-muted mb-1.5">Направление</label>
+                <select id="mainProgram" name="program" class="w-full px-4 py-3.5 rounded-2xl bg-regel-cream border border-regel-green/20 text-regel-text focus:outline-none focus:border-regel-green focus:ring-2 focus:ring-regel-green/15 transition-all">
+                  <option value="Подготовка к школе">Подготовка к школе (32 000 ₸ / мес)</option>
+                  <option value="Группа продлённого дня">Группа продлённого дня (45 000 ₸ / мес)</option>
+                  <option value="Индивидуальное репетиторство">Индивидуальное репетиторство</option>
+                  <option value="Шахматы">Шахматы</option>
+                  <option value="Ментальная арифметика">Ментальная арифметика</option>
+                  <option value="Помогите выбрать">Помогите выбрать</option>
+                </select>
+              </div>
+
+              <!-- Сообщение об ошибке валидации -->
+              <div id="mainFormError" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium"></div>
+
+              <button type="submit" class="w-full py-4 px-6 rounded-2xl bg-regel-yellow hover:bg-regel-yellow-hover text-regel-text font-heading font-bold text-base shadow-glow-yellow transition-all active:scale-[0.99] cursor-pointer">
+                Оставить заявку
+              </button>
+            </form>
+
+            <!-- Блок успешной отправки с кнопкой в WhatsApp -->
+            <div id="mainFormSuccess" class="hidden mt-4 p-6 rounded-2xl bg-regel-mint border border-regel-green/20 text-center space-y-4 fade-in">
+              <div class="w-12 h-12 rounded-full bg-regel-green text-white flex items-center justify-center mx-auto">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+              <div>
+                <h4 class="font-heading font-bold text-lg text-regel-text">Заявка готова к отправке!</h4>
+                <p id="mainSuccessSummary" class="text-sm text-regel-muted mt-1"></p>
+              </div>
+              <a id="mainWhatsappLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 w-full py-3.5 px-5 rounded-2xl bg-[#25D366] hover:bg-[#1FB858] text-white font-heading font-bold text-sm shadow-sm transition-all">
+                Отправить заявку администратору в WhatsApp
+              </a>
+              <button type="button" onclick="resetForm('main')" class="text-xs font-semibold text-regel-muted hover:text-regel-green underline cursor-pointer">
+                Заполнить ещё одну заявку
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       ПОДВАЛ САЙТА (FOOTER)
+  ====================================================================== -->
+  <footer class="bg-regel-green-dark text-white/85 pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/10">
+
+        <!-- Бренд -->
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-3.5">
+            <div class="w-14 h-14 rounded-full bg-white p-1 flex-shrink-0" data-regel-logo="footer"></div>
+            <div>
+              <div class="font-heading font-extrabold text-2xl tracking-wider text-white">REGEL</div>
+              <div class="text-xs text-regel-yellow font-semibold">детский учебный центр • Астана</div>
+            </div>
+          </div>
+          <p class="text-sm text-white/75 leading-relaxed max-w-sm">
+            Пространство комплексного детского развития, обучения и заботы. Помогаем каждому ребёнку раскрыть свой потенциал с интересом и уверенностью.
+          </p>
+        </div>
+
+        <!-- Навигация -->
+        <div class="md:col-span-3 space-y-3">
+          <h4 class="font-heading font-bold text-sm uppercase tracking-wider text-regel-yellow">Разделы</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#about" class="hover:text-regel-yellow transition-colors">О нашем центре</a></li>
+            <li><a href="#values" class="hover:text-regel-yellow transition-colors">Наши ценности</a></li>
+            <li><a href="#programs" class="hover:text-regel-yellow transition-colors">Направления</a></li>
+            <li><a href="#pricing" class="hover:text-regel-yellow transition-colors">Стоимость программ</a></li>
+            <li><a href="#reviews" class="hover:text-regel-yellow transition-colors">Отзывы родителей</a></li>
+          </ul>
+        </div>
+
+        <!-- Контакты -->
+        <div class="md:col-span-4 space-y-3">
+          <h4 class="font-heading font-bold text-sm uppercase tracking-wider text-regel-yellow">Контакты</h4>
+          <p class="text-sm text-white/80 leading-relaxed">
+            г. Астана, ул. Кажымукана, 12А,<br />
+            БЦ Lassalle Corporation, 9 этаж, каб. 901
+          </p>
+          <p class="text-sm">
+            <a href="tel:+77082861240" class="font-bold text-white hover:text-regel-yellow transition-colors">+7 708 286 12 40</a>
+          </p>
+          <p class="text-sm">
+            <a href="https://www.instagram.com/regel_study_astana/" target="_blank" rel="noopener noreferrer" class="hover:text-regel-yellow transition-colors">Instagram: @regel_study_astana</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/60">
+        <p>© 2026 REGEL — детский образовательный центр в Астане. Все права защищены.</p>
+        <p>REGEL — растём, учимся, раскрываемся вместе.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       ПЛАВАЮЩАЯ КНОПКА WHATSAPP В ПРАВОМ НИЖНЕМ УГЛУ
+  ====================================================================== -->
+  <a href="https://wa.me/77082861240?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%82%D0%B8%D0%BC%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D0%BF%D0%BE%D0%B4%D1%80%D0%BE%D0%B1%D0%BD%D0%B5%D0%B5%20%D0%BE%20%D0%B7%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D1%8F%D1%85%20%D0%B2%20%D1%86%D0%B5%D0%BD%D1%82%D1%80%D0%B5%20REGEL."
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="Написать в WhatsApp"
+     class="fixed bottom-5 right-5 z-40 group flex items-center gap-2.5 bg-[#25D366] hover:bg-[#1FB858] text-white px-4 py-3.5 rounded-full shadow-xl transition-all hover:scale-105">
+    <svg class="w-6 h-6 fill-current flex-shrink-0" viewBox="0 0 24 24">
+      <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.656-3.094-1.344-5.109-4.469-5.266-4.672-.156-.203-1.266-1.672-1.266-3.188s.797-2.266 1.078-2.578c.281-.312.625-.391.828-.391s.406 0 .594.016c.188.016.438-.078.688.531.25.609.859 2.109.938 2.266.078.156.125.344.031.547-.094.203-.156.344-.312.516-.156.172-.328.391-.469.516-.156.156-.312.328-.141.641.172.312.781 1.281 1.672 2.078 1.156 1.031 2.125 1.344 2.438 1.5.312.156.484.125.672-.078.188-.203.781-.906.984-1.219.203-.312.406-.266.688-.156.281.109 1.781.844 2.094 1 .312.156.516.234.594.359.078.125.078.734-.172 1.438z"/>
+    </svg>
+    <span class="hidden sm:inline font-heading font-bold text-sm pr-1">WhatsApp</span>
+  </a>
+
+  <!-- =====================================================================
+       МОДАЛЬНОЕ ОКНО БЫСТРОЙ ЗАПИСИ
+  ====================================================================== -->
+  <div id="bookingModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-regel-text/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="relative w-full max-w-lg bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-regel-green/15 max-h-[92vh] overflow-y-auto fade-in">
+      <!-- Кнопка закрытия -->
+      <button type="button" onclick="closeBookingModal()" aria-label="Закрыть окно" class="absolute top-4 right-4 p-2 rounded-xl text-regel-muted hover:bg-regel-mint hover:text-regel-green transition-colors cursor-pointer">
+        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="pr-8 mb-5">
+        <span class="inline-block text-xs font-bold uppercase tracking-wider text-regel-green bg-regel-mint px-3 py-1 rounded-full mb-2">
+          Быстрая запись
+        </span>
+        <h3 id="modalTitle" class="font-heading font-extrabold text-2xl text-regel-text">
+          Запишите ребёнка на занятия
+        </h3>
+        <p class="text-sm text-regel-muted mt-1.5">
+          Оставьте контакты — администратор REGEL подберёт подходящую группу и расписание.
+        </p>
+      </div>
+
+      <form id="modalBookingForm" class="space-y-4" novalidate>
+        <div>
+          <label for="modalParentName" class="block text-xs font-bold uppercase tracking-wider text-regel-muted mb-1.5">Имя родителя *</label>
+          <input id="modalParentName" name="parentName" type="text" required placeholder="Ваше имя" class="w-full px-4 py-3 rounded-2xl bg-regel-cream border border-regel-green/20 text-regel-text focus:outline-none focus:border-regel-green focus:ring-2 focus:ring-regel-green/15" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="modalChildAge" class="block text-xs font-bold uppercase tracking-wider text-regel-muted mb-1.5">Возраст ребёнка *</label>
+            <input id="modalChildAge" name="childAge" type="text" required placeholder="Например, 7 лет" class="w-full px-4 py-3 rounded-2xl bg-regel-cream border border-regel-green/20 text-regel-text focus:outline-none focus:border-regel-green focus:ring-2 focus:ring-regel-green/15" />
+          </div>
+
+          <div>
+            <label for="modalPhone" class="block text-xs font-bold uppercase tracking-wider text-regel-muted mb-1.5">Телефон *</label>
+            <input id="modalPhone" name="phone" type="tel" required placeholder="+7 (7__) ___-__-__" class="w-full px-4 py-3 rounded-2xl bg-regel-cream border border-regel-green/20 text-regel-text focus:outline-none focus:border-regel-green focus:ring-2 focus:ring-regel-green/15" />
+          </div>
+        </div>
+
+        <div>
+          <label for="modalProgram" class="block text-xs font-bold uppercase tracking-wider text-regel-muted mb-1.5">Направление</label>
+          <select id="modalProgram" name="program" class="w-full px-4 py-3 rounded-2xl bg-regel-cream border border-regel-green/20 text-regel-text focus:outline-none focus:border-regel-green focus:ring-2 focus:ring-regel-green/15">
+            <option value="Подготовка к школе">Подготовка к школе (32 000 ₸ / мес)</option>
+            <option value="Группа продлённого дня">Группа продлённого дня (45 000 ₸ / мес)</option>
+            <option value="Индивидуальное репетиторство">Индивидуальное репетиторство</option>
+            <option value="Шахматы">Шахматы</option>
+            <option value="Ментальная арифметика">Ментальная арифметика</option>
+            <option value="Помогите выбрать">Помогите выбрать</option>
+          </select>
+        </div>
+
+        <div id="modalFormError" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium"></div>
+
+        <button type="submit" class="w-full py-3.5 px-6 rounded-2xl bg-regel-yellow hover:bg-regel-yellow-hover text-regel-text font-heading font-bold text-base shadow-glow-yellow transition-all cursor-pointer">
+          Отправить заявку
+        </button>
+      </form>
+
+      <!-- Экран успеха в модальном окне -->
+      <div id="modalFormSuccess" class="hidden mt-2 p-5 rounded-2xl bg-regel-mint border border-regel-green/20 text-center space-y-4 fade-in">
+        <div class="w-12 h-12 rounded-full bg-regel-green text-white flex items-center justify-center mx-auto">
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <div>
+          <h4 class="font-heading font-bold text-lg text-regel-text">Спасибо за обращение!</h4>
+          <p id="modalSuccessSummary" class="text-sm text-regel-muted mt-1"></p>
+        </div>
+        <a id="modalWhatsappLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full py-3.5 px-5 rounded-2xl bg-[#25D366] hover:bg-[#1FB858] text-white font-heading font-bold text-sm transition-all">
+          Отправить заявку в WhatsApp (+7 708 286 12 40)
+        </a>
+        <button type="button" onclick="resetForm('modal'); closeBookingModal();" class="text-xs font-semibold text-regel-muted hover:text-regel-green underline cursor-pointer">
+          Закрыть окно
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       ДАННЫЕ И ИНТЕРАКТИВНАЯ ЛОГИКА САЙТА REGEL
+       Разработчик может легко обновлять цены, расписание и фото педагогов
+       в объекте SITE_DATA ниже — все секции обновятся автоматически.
+  ====================================================================== -->
+  <script>
+    /**
+     * ЕДИНЫЙ ЦЕНТР ДАННЫХ САЙТА REGEL
+     * Для обновления стоимости, расписания или добавления реальных фото педагогов
+     * достаточно отредактировать нужные поля в этом объекте.
+     */
+    const SITE_DATA = {
+      whatsappNumber: '77082861240',
+      programs: [
+        {
+          id: 'school-prep',
+          shortTitle: 'Подготовка к школе',
+          title: 'Подготовка к школе',
+          slogan: 'Первый шаг в школьную жизнь — с интересом и уверенностью!',
+          badge: 'Хит направления',
+          price: '32 000 ₸ / месяц',
+          schedule: 'Расписание: 3 раза в неделю',
+          metaNote: 'Наша задача: подготовить ребёнка к школе не только интеллектуально, но и эмоционально.',
+          formatSummary: '3 раза в неделю • Методики Петтерсон, Зайцева, Трофимовой, Жуковой',
+          description:
+            'Подготовка к школе в REGEL помогает будущим первоклассникам освоить необходимые знания и навыки, чтобы переход к школьному обучению был комфортным и радостным. Мы уделяем внимание не только академической подготовке, но и развитию мышления, речи, памяти, внимания, усидчивости и самостоятельности.',
+          listTitle: 'Что входит в программу:',
+          features: [
+            'Обучение чтению и знакомство с буквами и звуками.',
+            'Развитие навыков письма и подготовка руки к письму.',
+            'Математическая грамотность, счёт и решение простых задач.',
+            'Развитие речи и умения выражать свои мысли.',
+            'Логическое мышление и внимание.',
+            'Развитие памяти и воображения.',
+            'Формирование навыков самостоятельной работы.'
+          ],
+          extraBlocks: [
+            {
+              title: 'Методики обучения',
+              text: 'В работе мы используем сочетание проверенных образовательных методик Петтерсон, Зайцева, Трофимовой и Жуковой. Такой подход позволяет разнообразить занятия, использовать разные способы подачи материала и учитывать особенности восприятия информации детьми.'
+            },
+            {
+              title: 'Творческое развитие',
+              text: 'Помимо основных занятий, проводим творческие активности, направленные на развитие мелкой моторики, воображения, мышления и координации движений. Мы убеждены, что подготовка к школе — это не только умение читать и считать, но и готовность ребёнка к новому этапу жизни.'
+            }
+          ]
+        },
+        {
+          id: 'after-school',
+          shortTitle: 'Продлёнка',
+          title: 'Группа продлённого дня',
+          slogan: 'После школы — время закрепить знания, выполнить задания и провести время с пользой.',
+          badge: '1–3 классы',
+          price: '45 000 ₸ / месяц',
+          schedule: 'Возраст: ученики 1–3 классов • Продолжительность: 2,5 часа',
+          metaNote: 'Комфортная помощь с домашними заданиями и развитие самостоятельности.',
+          formatSummary: 'Ученики 1–3 классов • Продолжительность 2,5 часа',
+          description:
+            'Группа продлённого дня REGEL предназначена для учеников 1–3 классов. Мы помогаем детям справляться со школьной нагрузкой, разбираться в сложных темах и постепенно формировать привычку к самостоятельному обучению.',
+          listTitle: 'Что включает продлёнка:',
+          features: [
+            'Выполнение домашнего задания.',
+            'Повторение и закрепление школьного материала.',
+            'Объяснение непонятных тем.',
+            'Помощь при возникновении трудностей с заданиями.',
+            'Развитие самостоятельности и ответственности.',
+            'Формирование навыков организации своего учебного времени.'
+          ],
+          extraBlocks: [
+            {
+              title: 'Наш подход',
+              text: 'Мы стремимся к тому, чтобы ребёнок не просто механически выполнял домашние задания, а понимал изученный материал и чувствовал себя увереннее на уроках.'
+            }
+          ]
+        },
+        {
+          id: 'tutoring',
+          shortTitle: 'Репетиторство',
+          title: 'Индивидуальное репетиторство',
+          slogan: 'Когда ребёнку нужно немного больше внимания, мы помогаем найти подход именно к нему.',
+          badge: '1 на 1 с педагогом',
+          price: 'Уточняется у администратора',
+          schedule: 'Стоимость и расписание индивидуальных занятий уточняются у администратора.',
+          metaNote: 'Персональная программа и темп обучения под задачи вашего ребёнка.',
+          formatSummary: 'Индивидуальный график и персональная программа',
+          description:
+            'Каждый ребёнок усваивает информацию по-своему. Иногда школьной программы недостаточно, чтобы полностью разобраться в теме, а иногда хочется двигаться быстрее и получать дополнительные знания. Индивидуальные занятия с репетитором в REGEL помогают учитывать уровень подготовки, особенности восприятия и образовательные потребности ребёнка.',
+          listTitle: 'Что входит в занятия:',
+          features: [
+            'Разбор сложных и непонятных тем.',
+            'Восполнение пробелов в знаниях.',
+            'Дополнительное изучение школьной программы.',
+            'Закрепление пройденного материала.',
+            'Подготовка к контрольным и самостоятельным работам.',
+            'Индивидуальный темп обучения.',
+            'Работа над уверенностью и самостоятельностью.'
+          ],
+          extraBlocks: [
+            {
+              title: 'Наш подход',
+              text: 'Мы не просто помогаем найти правильный ответ — мы стремимся к тому, чтобы ребёнок понял, как к нему прийти самостоятельно. Индивидуальный подход позволяет сосредоточиться именно на тех знаниях и навыках, которые необходимо развивать конкретному ребёнку.'
+            }
+          ]
+        },
+        {
+          id: 'chess',
+          shortTitle: 'Шахматы',
+          title: 'Шахматы',
+          slogan: 'Учимся думать на несколько шагов вперёд!',
+          badge: 'Логика и стратегия',
+          price: 'Уточняется у администратора',
+          schedule: 'Расписание и стоимость уточняются у администратора.',
+          metaNote: 'Развитие стратегического мышления, внимания и умения принимать решения.',
+          formatSummary: 'Интеллектуальные занятия в небольших группах',
+          description:
+            'Шахматы — это не просто интеллектуальная игра, а эффективный способ развивать логическое мышление, внимание и способность анализировать. Во время занятий ребёнок учится продумывать свои действия, оценивать ситуацию, искать разные варианты решения и принимать самостоятельные решения.',
+          listTitle: 'Чем полезны шахматы:',
+          features: [
+            'Развивают логическое и стратегическое мышление.',
+            'Тренируют память и концентрацию внимания.',
+            'Формируют терпение и усидчивость.',
+            'Учат анализировать и планировать.',
+            'Развивают способность принимать решения.',
+            'Помогают спокойно относиться к ошибкам и искать новые решения.'
+          ],
+          extraBlocks: [
+            {
+              title: 'Наш подход',
+              text: 'Мы хотим, чтобы каждый ребёнок научился не бояться сложных задач, рассуждать самостоятельно и получать удовольствие от интеллектуальных открытий.'
+            }
+          ]
+        },
+        {
+          id: 'mental-math',
+          shortTitle: 'Ментальная арифметика',
+          title: 'Ментальная арифметика',
+          slogan: 'Развиваем способности мозга через увлекательный мир чисел!',
+          badge: 'Абакус и память',
+          price: 'Уточняется у администратора',
+          schedule: 'Расписание и стоимость уточняются у администратора.',
+          metaNote: 'Быстрый устный счёт, зрительная память и концентрация внимания.',
+          formatSummary: 'Обучение вычислениям на абакусе и в воображении',
+          description:
+            'Ментальная арифметика — это методика обучения вычислениям с помощью специальных счётов — абакуса. Постепенно дети переходят от практических действий с косточками к мысленным вычислениям, представляя абакус в воображении. Занятия помогают развивать не только математические способности, но и ряд важных когнитивных навыков.',
+          listTitle: 'Польза ментальной арифметики:',
+          features: [
+            'Развитие навыков быстрого устного счёта.',
+            'Тренировка зрительной и рабочей памяти.',
+            'Улучшение концентрации внимания.',
+            'Развитие математического мышления.',
+            'Тренировка способности удерживать информацию.',
+            'Формирование усидчивости и последовательности действий.',
+            'Повышение уверенности в своих возможностях.'
+          ],
+          extraBlocks: [
+            {
+              title: 'Наш подход',
+              text: 'Для нас важно, чтобы ребёнок не просто научился быстро считать, а начал получать удовольствие от решения интеллектуальных задач.'
+            }
+          ]
+        }
+      ],
+
+      /**
+       * ПЕДАГОГИ ЦЕНТРА
+       * Чтобы добавить реальную фотографию педагога, впишите путь к файлу в photoUrl (например: 'img/karina.jpg').
+       */
+      teachers: [
+        {
+          name: 'Карина Константиновна',
+          role: 'Педагог образовательного центра REGEL',
+          photoUrl: '',
+          initials: 'КК',
+          description:
+            'Помогает детям уверенно осваивать школьную программу, закрывать пробелы в знаниях и раскрывать творческие способности. Родители отмечают лёгкость в общении и бережный подход к каждому ученику.',
+          tags: ['Репетиторство', 'Творческое развитие']
+        },
+        {
+          name: 'Альбина Маннулаевна',
+          role: 'Педагог образовательного центра REGEL',
+          photoUrl: '',
+          initials: 'АМ',
+          description:
+            'Педагог с большой буквы, чей метод помогает детям не просто усваивать материал, а действительно понимать его и получать удовольствие от обучения. Умеет поддержать, заинтересовать и вдохновить на новые результаты.',
+          tags: ['Уважительный подход', 'Понимание материала']
+        },
+        {
+          name: 'Айтгүл Қуандыққызы',
+          role: 'Педагог образовательного центра REGEL',
+          photoUrl: '',
+          initials: 'АҚ',
+          description:
+            'Отличается исключительной добротой, терпением и высокой ответственностью. Под её руководством дети за короткий срок уверенно осваивают буквы, чтение букваря, письмо цифр и решение первых задач.',
+          tags: ['Подготовка к школе', 'Қазақша / Русский']
+        }
+      ]
+    };
+
+    let activeProgramId = SITE_DATA.programs[0].id;
+
+    /**
+     * Генерация фирменного векторного SVG-логотипа REGEL
+     * Круг с белым фоном, тонкой зелёной рамкой (#547942),
+     * раскрытой оливково-коричневой книгой (#564D21), пышным зелёным деревом (#2B530E) с корнями,
+     * крупной надписью REGEL и дуговой подписью «детский учебный центр».
+     */
+    function createRegelLogoSVG(uid) {
+      return `
+        <svg viewBox="0 0 240 240" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Логотип REGEL — детский учебный центр">
+          <defs>
+            <path id="regelArc_${uid}" d="M 42,175 A 88,88 0 0,0 198,175" />
+          </defs>
+          <!-- Белый фон эмблемы -->
+          <circle cx="120" cy="120" r="116" fill="#FFFFFF" />
+          <!-- Тонкая зелёная рамка -->
+          <circle cx="120" cy="120" r="106" fill="none" stroke="#547942" stroke-width="3.2" />
+
+          <!-- Крона и ветви дерева (#2B530E) -->
+          <g fill="#2B530E">
+            <!-- Ствол и основные ветви -->
+            <path d="M113 114 C115 98, 114 86, 108 75 C102 65, 92 59, 82 56 C94 56, 104 61, 112 69 C114 58, 112 48, 106 39 C114 45, 119 54, 120 64 C123 53, 129 45, 138 38 C133 48, 128 57, 126 69 C134 61, 145 56, 158 56 C146 61, 136 68, 130 78 C126 87, 125 99, 127 114 Z" />
+            <!-- Вторичные ветки -->
+            <path d="M111 86 C100 81, 90 79, 78 82 C89 75, 100 74, 113 79 Z" />
+            <path d="M128 86 C139 81, 150 79, 162 82 C151 75, 140 74, 127 79 Z" />
+
+            <!-- Корни, уходящие к раскрытой книге -->
+            <path d="M114 112 C104 116, 94 117, 82 115 C93 121, 102 122, 112 120 C105 127, 97 132, 87 136 C99 135, 108 130, 116 123 C114 132, 110 139, 104 144 C113 140, 118 133, 120 125 C122 133, 127 140, 136 144 C130 139, 126 132, 124 123 C132 130, 141 135, 153 136 C143 132, 135 127, 128 120 C138 122, 147 121, 158 115 C146 117, 136 116, 126 112 Z" />
+
+            <!-- Пышная листва (органичные кластеры листьев) -->
+            <ellipse cx="120" cy="30" rx="6" ry="4" />
+            <ellipse cx="105" cy="33" rx="6" ry="3.8" transform="rotate(-20 105 33)" />
+            <ellipse cx="135" cy="33" rx="6" ry="3.8" transform="rotate(20 135 33)" />
+            <ellipse cx="91" cy="40" rx="6.5" ry="3.8" transform="rotate(-35 91 40)" />
+            <ellipse cx="149" cy="40" rx="6.5" ry="3.8" transform="rotate(35 149 40)" />
+            <ellipse cx="78" cy="52" rx="6.5" ry="3.8" transform="rotate(-40 78 52)" />
+            <ellipse cx="162" cy="52" rx="6.5" ry="3.8" transform="rotate(40 162 52)" />
+            <ellipse cx="71" cy="67" rx="6.5" ry="3.8" transform="rotate(-25 71 67)" />
+            <ellipse cx="169" cy="67" rx="6.5" ry="3.8" transform="rotate(25 169 67)" />
+            <ellipse cx="73" cy="83" rx="6" ry="3.6" transform="rotate(-10 73 83)" />
+            <ellipse cx="167" cy="83" rx="6" ry="3.6" transform="rotate(10 167 83)" />
+            <ellipse cx="86" cy="92" rx="5.5" ry="3.4" transform="rotate(10 86 92)" />
+            <ellipse cx="154" cy="92" rx="5.5" ry="3.4" transform="rotate(-10 154 92)" />
+            <ellipse cx="98" cy="50" rx="5.5" ry="3.5" transform="rotate(-15 98 50)" />
+            <ellipse cx="142" cy="50" rx="5.5" ry="3.5" transform="rotate(15 142 50)" />
+            <ellipse cx="120" cy="44" rx="5.8" ry="3.8" />
+            <ellipse cx="87" cy="68" rx="5.5" ry="3.4" transform="rotate(-20 87 68)" />
+            <ellipse cx="153" cy="68" rx="5.5" ry="3.4" transform="rotate(20 153 68)" />
+            <ellipse cx="104" cy="66" rx="5" ry="3.2" />
+            <ellipse cx="136" cy="66" rx="5" ry="3.2" />
+            <ellipse cx="94" cy="80" rx="5" ry="3.2" />
+            <ellipse cx="146" cy="80" rx="5" ry="3.2" />
+          </g>
+
+          <!-- Раскрытая оливково-коричневая книга (#564D21) -->
+          <g fill="#564D21">
+            <!-- Левые страницы -->
+            <path d="M119 156 C99 144, 77 137, 56 135 L66 116 C83 123, 102 136, 119 152 Z" opacity="0.88" />
+            <path d="M119 159 C97 149, 74 144, 51 144 L56 136 C77 138, 99 145, 119 156 Z" opacity="0.94" />
+            <path d="M120 163 C95 156, 70 154, 44 156 L49 145 C73 145, 97 151, 120 160 Z" />
+            <!-- Правые страницы -->
+            <path d="M121 156 C141 144, 163 137, 184 135 L174 116 C157 123, 138 136, 121 152 Z" opacity="0.88" />
+            <path d="M121 159 C143 149, 166 144, 189 144 L184 136 C163 138, 141 145, 121 156 Z" opacity="0.94" />
+            <path d="M120 163 C145 156, 170 154, 196 156 L191 145 C167 145, 143 151, 120 160 Z" />
+          </g>
+
+          <!-- Название REGEL -->
+          <text x="120" y="185" text-anchor="middle" fill="#564D21" font-family="Montserrat, sans-serif" font-weight="800" font-size="27" letter-spacing="7">REGEL</text>
+
+          <!-- Подпись по дуге -->
+          <text fill="#564D21" font-family="Manrope, sans-serif" font-weight="600" font-size="11.5" letter-spacing="0.4">
+            <textPath href="#regelArc_${uid}" startOffset="50%" text-anchor="middle">детский учебный центр</textPath>
+          </text>
+        </svg>
+      `;
+    }
+
+    /**
+     * Вставка SVG-логотипа во все контейнеры с атрибутом data-regel-logo
+     */
+    function mountLogos() {
+      document.querySelectorAll('[data-regel-logo]').forEach((el, index) => {
+        const key = el.getAttribute('data-regel-logo') || `logo_${index}`;
+        el.innerHTML = createRegelLogoSVG(key);
+      });
+    }
+
+    /**
+     * Рендер кнопок вкладок направлений
+     */
+    function renderProgramTabs() {
+      const tabsContainer = document.getElementById('programTabs');
+      if (!tabsContainer) return;
+
+      tabsContainer.innerHTML = SITE_DATA.programs
+        .map((program) => {
+          const isActive = program.id === activeProgramId;
+          const activeClasses = isActive
+            ? 'bg-regel-green text-white border-regel-green shadow-md'
+            : 'bg-white text-regel-text border-regel-green/20 hover:border-regel-green hover:bg-regel-mint';
+
+          return `
+            <button
+              type="button"
+              role="tab"
+              aria-selected="${isActive}"
+              onclick="selectProgram('${program.id}')"
+              class="px-5 py-3 rounded-2xl border font-heading font-bold text-xs sm:text-sm transition-all cursor-pointer ${activeClasses}">
+              ${program.title}
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    /**
+     * Рендер детальной карточки выбранного направления
+     */
+    function renderActiveProgram() {
+      const container = document.getElementById('programDetailContainer');
+      if (!container) return;
+
+      const program = SITE_DATA.programs.find((p) => p.id === activeProgramId) || SITE_DATA.programs[0];
+
+      const featuresHtml = program.features
+        .map(
+          (item) => `
+          <li class="flex items-start gap-3">
+            <span class="w-5 h-5 rounded-full bg-regel-green text-white flex items-center justify-center flex-shrink-0 mt-0.5">
+              <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </span>
+            <span class="text-sm sm:text-[15px] text-regel-text leading-relaxed">${item}</span>
+          </li>
+        `
+        )
+        .join('');
+
+      const extraBlocksHtml = program.extraBlocks
+        .map(
+          (block) => `
+          <div class="bg-white rounded-2xl p-5 sm:p-6 border border-regel-green/10">
+            <h4 class="font-heading font-bold text-base text-regel-green mb-2">${block.title}</h4>
+            <p class="text-sm sm:text-[15px] text-regel-muted leading-relaxed">${block.text}</p>
+          </div>
+        `
+        )
+        .join('');
+
+      container.innerHTML = `
+        <div class="fade-in grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Основное описание и программа -->
+          <div class="lg:col-span-8 space-y-6">
+            <div>
+              <span class="inline-block px-3.5 py-1 rounded-full bg-regel-yellow-soft text-regel-olive text-xs font-bold mb-3">
+                ${program.badge}
+              </span>
+              <h3 class="font-heading font-extrabold text-2xl sm:text-3xl text-regel-text">
+                ${program.title}
+              </h3>
+              <p class="mt-2 font-heading font-bold text-base sm:text-lg text-regel-green">
+                «${program.slogan}»
+              </p>
+              <p class="mt-4 text-sm sm:text-base text-regel-muted leading-relaxed">
+                ${program.description}
+              </p>
+            </div>
+
+            <!-- Список программы -->
+            <div class="bg-white rounded-2xl p-5 sm:p-6 border border-regel-green/10">
+              <h4 class="font-heading font-bold text-base sm:text-lg text-regel-text mb-4">
+                ${program.listTitle}
+              </h4>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                ${featuresHtml}
+              </ul>
+            </div>
+
+            <!-- Дополнительные блоки (методики, творчество, подход) -->
+            <div class="grid grid-cols-1 ${program.extraBlocks.length > 1 ? 'md:grid-cols-2' : ''} gap-4">
+              ${extraBlocksHtml}
+            </div>
+          </div>
+
+          <!-- Боковая карточка стоимости и записи -->
+          <div class="lg:col-span-4">
+            <div class="rounded-3xl bg-regel-green text-white p-6 sm:p-7 shadow-soft space-y-5">
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-regel-yellow">Условия и стоимость</div>
+                <div class="font-heading font-extrabold text-2xl sm:text-3xl text-white mt-2 leading-tight">
+                  ${program.price}
+                </div>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-white/10 border border-white/15 space-y-2 text-sm">
+                <p class="font-semibold text-white">${program.schedule}</p>
+                <p class="text-white/80 text-xs sm:text-sm leading-relaxed">${program.metaNote}</p>
+              </div>
+
+              <button
+                type="button"
+                onclick="openBookingModal('${program.title}')"
+                class="w-full py-4 px-5 rounded-2xl bg-regel-yellow hover:bg-regel-yellow-hover text-regel-text font-heading font-bold text-sm sm:text-base shadow-glow-yellow transition-all active:scale-[0.98] cursor-pointer">
+                Записаться на «${program.shortTitle}»
+              </button>
+
+              <a
+                href="https://wa.me/${SITE_DATA.whatsappNumber}?text=${encodeURIComponent('Здравствуйте! Интересует направление «' + program.title + '» в центре REGEL.')}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm transition-colors">
+                Уточнить расписание в WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * Переключение активной вкладки направления
+     */
+    function selectProgram(programId) {
+      activeProgramId = programId;
+      renderProgramTabs();
+      renderActiveProgram();
+    }
+
+    /**
+     * Переход из Hero к нужному направлению с автооткрытием вкладки
+     */
+    function goToProgram(programId) {
+      selectProgram(programId);
+      const section = document.getElementById('programs');
+      if (section) {
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    /**
+     * Рендер карточек педагогов
+     */
+    function renderTeachers() {
+      const grid = document.getElementById('teachersGrid');
+      if (!grid) return;
+
+      grid.innerHTML = SITE_DATA.teachers
+        .map((teacher) => {
+          const photoBlock = teacher.photoUrl
+            ? `<img src="${teacher.photoUrl}" alt="${teacher.name}" class="w-full h-64 object-cover rounded-2xl" />`
+            : `
+              <div class="w-full h-56 rounded-2xl bg-gradient-to-br from-regel-mint to-regel-cream border-2 border-dashed border-regel-green/20 flex flex-col items-center justify-center text-center p-5">
+                <div class="w-16 h-16 rounded-full bg-white shadow-sm border border-regel-green/15 text-regel-green font-heading font-extrabold text-xl flex items-center justify-center mb-3">
+                  ${teacher.initials}
+                </div>
+                <span class="text-xs font-bold text-regel-olive">Место для реального фото педагога</span>
+              </div>
+            `;
+
+          const tagsHtml = teacher.tags
+            .map(
+              (tag) =>
+                `<span class="px-3 py-1 rounded-full bg-regel-mint text-regel-green text-xs font-semibold">${tag}</span>`
+            )
+            .join('');
+
+          return `
+            <article class="bg-white rounded-3xl p-6 border border-regel-green/10 shadow-card flex flex-col justify-between">
+              <div>
+                ${photoBlock}
+                <h3 class="font-heading font-bold text-xl text-regel-text mt-5">${teacher.name}</h3>
+                <p class="text-xs font-semibold text-regel-green mt-1">${teacher.role}</p>
+                <p class="text-sm text-regel-muted leading-relaxed mt-3">${teacher.description}</p>
+              </div>
+              <div class="flex flex-wrap gap-2 mt-5 pt-4 border-t border-regel-green/10">
+                ${tagsHtml}
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    /**
+     * Рендер секции актуальной стоимости программ
+     */
+    function renderPricing() {
+      const grid = document.getElementById('pricingGrid');
+      if (!grid) return;
+
+      grid.innerHTML = SITE_DATA.programs
+        .map((program, idx) => {
+          const isHighlighted = idx === 0 || idx === 1;
+          return `
+            <div class="rounded-3xl p-7 border flex flex-col justify-between transition-all ${
+              isHighlighted
+                ? 'bg-regel-cream border-regel-green/25 shadow-soft'
+                : 'bg-white border-regel-green/10 shadow-card'
+            }">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="px-3 py-1 rounded-full text-xs font-bold ${
+                    isHighlighted ? 'bg-regel-yellow text-regel-text' : 'bg-regel-mint text-regel-green'
+                  }">${program.badge}</span>
+                </div>
+                <h3 class="font-heading font-extrabold text-xl text-regel-text">${program.title}</h3>
+                <div class="mt-4 font-heading font-extrabold text-2xl text-regel-green">${program.price}</div>
+                <p class="mt-2 text-sm text-regel-muted leading-relaxed">${program.formatSummary}</p>
+              </div>
+
+              <div class="mt-6 pt-5 border-t border-regel-green/10 flex flex-col gap-2.5">
+                <button
+                  type="button"
+                  onclick="openBookingModal('${program.title}')"
+                  class="w-full py-3.5 px-4 rounded-2xl font-heading font-bold text-sm transition-all cursor-pointer ${
+                    isHighlighted
+                      ? 'bg-regel-green hover:bg-regel-green-dark text-white'
+                      : 'bg-regel-mint hover:bg-regel-green text-regel-green hover:text-white'
+                  }">
+                  Записаться
+                </button>
+                <button
+                  type="button"
+                  onclick="goToProgram('${program.id}')"
+                  class="w-full py-2 text-xs font-bold text-regel-muted hover:text-regel-green transition-colors cursor-pointer">
+                  Подробнее о программе
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    /**
+     * Переключение перевода отзыва на казахском языке
+     */
+    function toggleKazakhTranslation() {
+      const box = document.getElementById('kazakhTranslationBox');
+      const label = document.getElementById('toggleTranslationText');
+      if (!box || !label) return;
+
+      const isHidden = box.classList.contains('hidden');
+      box.classList.toggle('hidden');
+      label.textContent = isHidden ? 'Скрыть перевод' : 'Показать перевод на русский';
+    }
+
+    /**
+     * Управление мобильным меню
+     */
+    function toggleMobileMenu(forceState) {
+      const menu = document.getElementById('mobileMenu');
+      const btn = document.getElementById('mobileMenuBtn');
+      const iconOpen = document.getElementById('burgerIconOpen');
+      const iconClose = document.getElementById('burgerIconClose');
+      if (!menu || !btn) return;
+
+      const shouldOpen = typeof forceState === 'boolean' ? forceState : menu.classList.contains('hidden');
+      menu.classList.toggle('hidden', !shouldOpen);
+      iconOpen.classList.toggle('hidden', shouldOpen);
+      iconClose.classList.toggle('hidden', !shouldOpen);
+      btn.setAttribute('aria-expanded', String(shouldOpen));
+    }
+
+    /**
+     * Открытие модального окна быстрой записи с предвыбором направления
+     */
+    function openBookingModal(preselectedProgram) {
+      const modal = document.getElementById('bookingModal');
+      const select = document.getElementById('modalProgram');
+      if (!modal) return;
+
+      resetForm('modal');
+
+      if (select && preselectedProgram) {
+        const hasOption = Array.from(select.options).some((opt) => opt.value === preselectedProgram);
+        if (hasOption) {
+          select.value = preselectedProgram;
+        }
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    /**
+     * Закрытие модального окна
+     */
+    function closeBookingModal() {
+      const modal = document.getElementById('bookingModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    /**
+     * Валидация и обработка форм записи (основной и модальной)
+     */
+    function handleBookingSubmit(event, type) {
+      event.preventDefault();
+
+      const prefix = type === 'modal' ? 'modal' : 'main';
+      const form = document.getElementById(type === 'modal' ? 'modalBookingForm' : 'contactBookingForm');
+      const nameInput = document.getElementById(`${prefix}ParentName`);
+      const ageInput = document.getElementById(`${prefix}ChildAge`);
+      const phoneInput = document.getElementById(`${prefix}Phone`);
+      const programSelect = document.getElementById(`${prefix}Program`);
+      const errorBox = document.getElementById(`${prefix}FormError`);
+      const successBox = document.getElementById(`${prefix}FormSuccess`);
+      const summaryEl = document.getElementById(`${prefix}SuccessSummary`);
+      const waLinkEl = document.getElementById(`${prefix}WhatsappLink`);
+
+      const parentName = nameInput.value.trim();
+      const childAge = ageInput.value.trim();
+      const phone = phoneInput.value.trim();
+      const program = programSelect.value;
+
+      // Простая и понятная валидация полей
+      const digitsOnly = phone.replace(/\D/g, '');
+      if (parentName.length < 2) {
+        showFormError(errorBox, 'Пожалуйста, укажите имя родителя.');
+        nameInput.focus();
+        return;
+      }
+      if (!childAge) {
+        showFormError(errorBox, 'Пожалуйста, укажите возраст ребёнка.');
+        ageInput.focus();
+        return;
+      }
+      if (digitsOnly.length < 10) {
+        showFormError(errorBox, 'Пожалуйста, введите корректный номер телефона (минимум 10 цифр).');
+        phoneInput.focus();
+        return;
+      }
+
+      errorBox.classList.add('hidden');
+
+      // Формируем готовое сообщение для WhatsApp администратору
+      const message =
+        `Здравствуйте! Заявка с сайта REGEL:\n` +
+        `• Имя родителя: ${parentName}\n` +
+        `• Возраст ребёнка: ${childAge}\n` +
+        `• Направление: ${program}\n` +
+        `• Телефон: ${phone}`;
+
+      const waUrl = `https://wa.me/${SITE_DATA.whatsappNumber}?text=${encodeURIComponent(message)}`;
+
+      summaryEl.textContent = `${parentName}, мы подготовили вашу заявку по направлению «${program}» (возраст ребёнка: ${childAge}). Нажмите кнопку ниже, чтобы мгновенно отправить её администратору в WhatsApp.`;
+      waLinkEl.href = waUrl;
+
+      form.classList.add('hidden');
+      successBox.classList.remove('hidden');
+    }
+
+    function showFormError(el, message) {
+      el.textContent = message;
+      el.classList.remove('hidden');
+    }
+
+    function resetForm(type) {
+      const prefix = type === 'modal' ? 'modal' : 'main';
+      const form = document.getElementById(type === 'modal' ? 'modalBookingForm' : 'contactBookingForm');
+      const errorBox = document.getElementById(`${prefix}FormError`);
+      const successBox = document.getElementById(`${prefix}FormSuccess`);
+
+      if (form) {
+        form.reset();
+        form.classList.remove('hidden');
+      }
+      if (errorBox) errorBox.classList.add('hidden');
+      if (successBox) successBox.classList.add('hidden');
+    }
+
+    /**
+     * Инициализация всех интерактивных элементов после загрузки DOM
+     */
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        mountLogos();
+        renderProgramTabs();
+        renderActiveProgram();
+        renderTeachers();
+        renderPricing();
+
+        // Кнопка мобильного меню
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        if (mobileMenuBtn) {
+          mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+        }
+
+        // Закрытие мобильного меню при клике по ссылке
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => toggleMobileMenu(false));
+        });
+
+        // Обработчики обеих форм записи
+        const mainForm = document.getElementById('contactBookingForm');
+        if (mainForm) {
+          mainForm.addEventListener('submit', (e) => handleBookingSubmit(e, 'main'));
+        }
+        const modalForm = document.getElementById('modalBookingForm');
+        if (modalForm) {
+          modalForm.addEventListener('submit', (e) => handleBookingSubmit(e, 'modal'));
+        }
+
+        // Закрытие модального окна по клику на фон или клавишу Escape
+        const modal = document.getElementById('bookingModal');
+        if (modal) {
+          modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeBookingModal();
+          });
+        }
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') closeBookingModal();
+        });
+
+        // Лёгкая тень шапки при прокрутке страницы
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+          if (!header) return;
+          header.classList.toggle('shadow-md', window.scrollY > 12);
+        });
+      } catch (err) {
+        console.error('Ошибка инициализации страницы REGEL:', err);
+      }
+    });
+  </script>
+</body>
+</html>
